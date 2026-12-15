@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mis XV años · Kimberly Naomi</title>
+  <meta name="description" content="Te invito a celebrar mis XV años. Aquí encuentras todos los detalles y tu pase.">
+
+  <!-- Vista previa al compartir por WhatsApp: cambia la dirección de og:image por la tuya -->
+  <meta property="og:title" content="Mis XV años · Kimberly Naomi">
+  <meta property="og:description" content="Te invito a celebrar conmigo. Aquí encuentras todos los detalles y tu pase.">
+  <meta property="og:image" content="https://TU-USUARIO.github.io/xv-kimberly/portada.jpg">
+  <meta property="og:type" content="website">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="css/base.css">
+</head>
+<body>
+
+  <!-- Aquí se insertan las secciones listadas en config.js -->
+  <main id="app"></main>
+
+  <noscript><p style="padding:40px;text-align:center">Activa JavaScript para ver la invitación.</p></noscript>
+
+  <script src="config.js"></script>
+  <script src="js/nucleo.js"></script>
+  <script>XV.montar(document.getElementById("app"), CONFIG.secciones, "secciones");</script>
+</body>
+</html>

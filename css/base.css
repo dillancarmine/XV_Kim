@@ -1,0 +1,63 @@
+/* =====================================================================
+   ESTILOS BASE — colores, tipografía y piezas compartidas
+   Los estilos propios de cada sección viven dentro de su archivo .js
+   ===================================================================== */
+
+/* ---------- Paleta (cámbiala aquí y se aplica a todo) ---------- */
+:root {
+  color-scheme: dark;
+  --vino: #5c0d1c;        /* rojo vino principal */
+  --vino-oscuro: #3d0812; /* fondo profundo */
+  --vino-claro: #7d1a2c;  /* brillo de degradados */
+  --plata: #d4d6dc;       /* plateado claro */
+  --plata-2: #9da1ab;     /* plateado medio (etiquetas) */
+  --texto: #f6f1f2;
+  --texto-suave: #e7d9dc;
+
+  --f-script: "Pinyon Script", cursive;
+  --f-serif: "Cormorant Garamond", Georgia, serif;
+  --f-sans: Montserrat, system-ui, sans-serif;
+}
+
+/* ---------- Generales ---------- */
+* { box-sizing: border-box; min-width: 0; }
+body {
+  margin: 0;
+  background: var(--vino-oscuro);
+  color: var(--texto);
+  font: 17px/1.6 var(--f-serif);
+  overflow-x: clip;
+}
+
+/* ---------- Piezas compartidas ---------- */
+.contenedor { max-width: 760px; margin: 0 auto; padding: 0 20px; }
+.banda { padding: 64px 0; text-align: center; }
+
+.titulo {
+  font: 400 clamp(38px, 8vw, 52px)/1.05 var(--f-script);
+  color: var(--plata);
+  margin: 0 0 12px;
+}
+.etiqueta {
+  font: 500 13px/1.4 var(--f-sans);
+  color: var(--plata-2);
+  letter-spacing: .02em;
+}
+
+.boton {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 48px; padding: 12px 26px; border-radius: 999px;
+  border: 1px solid var(--plata);
+  background: linear-gradient(180deg, #eceef2, #b9bcc4);
+  color: var(--vino-oscuro);
+  font: 600 15px var(--f-sans);
+  text-decoration: none; cursor: pointer;
+}
+.boton.contorno { background: transparent; color: var(--plata); }
+.boton:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+
+.ornamento { display: block; margin: 0 auto 18px; width: 180px; height: 24px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
