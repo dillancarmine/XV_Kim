@@ -49,7 +49,7 @@ XV.seccion({
       <div class="qr" aria-label="Código QR de tu pase"></div>
       <div class="codigo">${x.esc(g.codigo)}</div>
     </div>
-    <p class="nota">Al llegar, muestra este pase en la entrada y te llevaremos directo a tu mesa. Si no lo traes a la mano, basta con decir tu nombre.</p>
+    <p class="nota">Al llegar, muestra este pase en la entrada y te llevaremos directo a tu mesa. Si no lo traes a la mano, basta con decir tu nombre o tu familia.</p>
   </div>
 </section>`;
   },

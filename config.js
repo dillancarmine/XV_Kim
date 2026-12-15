@@ -33,7 +33,7 @@ const CONFIG = {
 
   // Dirección donde queda publicada la invitación, terminando en "/"
   // Ejemplo: "https://xvkimberly.github.io/"
-  urlBase: "https://TU-USUARIO.github.io/xv-kimberly/",
+  urlBase: "https://github.com/dillancarmine/XV_Kim",
 
   /* ---------- Sección: cuenta-regresiva ---------- */
   mensaje: "Hay momentos que se esperan toda la vida. Este es uno de ellos, y no estaría completo sin ustedes. Con la bendición de Dios y el amor de mi familia, los invito a celebrar conmigo mis quince años.",
@@ -82,34 +82,34 @@ const CONFIG = {
      mesa:   opcional                                                     */
   invitados: [
     // INVITADOS MAMÁ
-    { codigo: "fam-mejia-zamora", nombre: "Familia Mejía Zamora",   pases: 9, mesa: 1 },
-    { codigo: "fam-maya-cruz",   nombre: "Familia Maya Cruz",   pases: 5, mesa: 1 },
-    { codigo: "fam-ortiz-mont",   nombre: "Familia Ortiz Montoya",   pases: 5, mesa: 1 },
-    { codigo: "fam-patino-diaz",   nombre: "Familia Patiño Díaz",   pases: 2, mesa: 1 },
-    { codigo: "fam-patino-vaiz",   nombre: "Familia Patiño Vaiz",   pases: 7, mesa: 1 },
-    { codigo: "fam-patino-mariscal",   nombre: "Familia Patiño Mariscal",   pases: 3, mesa: 1 },
-    { codigo: "fam-sotero-becerril",   nombre: "Familia Sotero Becerril",   pases: 3, mesa: 1 },
-    { codigo: "fam-sangines-rivero",   nombre: "Familia Sangines Rivero",   pases: 4, mesa: 1 },
-    { codigo: "fam-camarena-reyes",   nombre: "Familia Camarena Reyes",   pases: 6, mesa: 1 },
-    { codigo: "fam-olea-garcia",   nombre: "Familia Olea García",   pases: 4, mesa: 1 },
-    { codigo: "fam-damian-paredes",   nombre: "Familia Damian Paredes",   pases: 6, mesa: 1 },
-    { codigo: "fam-montoya-cabrera",   nombre: "Familia Montoya Cabrera",   pases: 0, mesa: 1 },
-    { codigo: "fam-martinez-andrade",   nombre: "Familia Martinez Andrade",   pases: 0, mesa: 1 },
-    { codigo: "fam-villegas-francisco",   nombre: "Familia Villegas Francisco",   pases: 2, mesa: 1 },
-    { codigo: "fam-baez-patino",   nombre: "Familia Baez Patiño",   pases: 3, mesa: 1 },
-    { codigo: "fam-romero-perez",   nombre: "Familia Romero Perez",   pases: 6, mesa: 1 },
+    { codigo: "mejia-zamora", nombre: "Familia Mejía Zamora",   pases: 7, mesa: 1 },
+    { codigo: "maya-cruz",   nombre: "Familia Maya Cruz",   pases: 5, mesa: 1 },
+    { codigo: "ortiz-mont",   nombre: "Familia Ortiz Montoya",   pases: 5, mesa: 1 },
+    { codigo: "patino-diaz",   nombre: "Familia Patiño Díaz",   pases: 2, mesa: 1 },
+    { codigo: "patino-vaiz",   nombre: "Familia Patiño Vaiz",   pases: 7, mesa: 1 },
+    { codigo: "patino-mariscal",   nombre: "Familia Patiño Mariscal",   pases: 3, mesa: 1 },
+    { codigo: "sotero-becerril",   nombre: "Familia Sotero Becerril",   pases: 3, mesa: 1 },
+    { codigo: "sangines-rivero",   nombre: "Familia Sangines Rivero",   pases: 4, mesa: 1 },
+    { codigo: "camarena-reyes",   nombre: "Familia Camarena Reyes",   pases: 6, mesa: 1 },
+    { codigo: "olea-garcia",   nombre: "Familia Olea García",   pases: 4, mesa: 1 },
+    { codigo: "damian-paredes",   nombre: "Familia Damian Paredes",   pases: 6, mesa: 1 },
+    { codigo: "montoya-cabrera",   nombre: "Familia Montoya Cabrera",   pases: 0, mesa: 1 },
+    { codigo: "martinez-andrade",   nombre: "Familia Martinez Andrade",   pases: 0, mesa: 1 },
+    { codigo: "villegas-francisco",   nombre: "Familia Villegas Francisco",   pases: 2, mesa: 1 },
+    { codigo: "becerril-valerio",   nombre: "Familia Becerril Valerio",   pases: 3, mesa: 1 },
+    { codigo: "baez-patino",   nombre: "Familia Baez Patiño",   pases: 3, mesa: 1 },
+    { codigo: "romero-perez",   nombre: "Familia Romero Perez",   pases: 6, mesa: 1 },
     { codigo: "isabel-gonzalez",   nombre: "Sra. Isabel Gonzalez",   pases: 3, mesa: 1 },
     { codigo: "jonathan-gonzalez",   nombre: "Sr. Jonathan Gonzalez",   pases: 3, mesa: 1 },
     { codigo: "lalo-hernandez",   nombre: "Eduardo Hernandez",   pases: 2, mesa: 1 },
     { codigo: "emma-castrejon",   nombre: "Emmanuel Castrejón",   pases: 2, mesa: 1 },
     { codigo: "sam-ramirez",   nombre: "Samuel Ramirez",   pases: 2, mesa: 1 },
     { codigo: "damian-acosta",   nombre: "Damian Acosta",   pases: 2, mesa: 1 },
-    { codigo: "fam-",   nombre: "",   pases: 0, mesa: 1 },
 
     // INVITADOS PAPÁ
     //{ codigo: "cuco-resendiz",   nombre: "Refugio Reséndiz",   pases: 1, mesa:  },
     //{ codigo: "esther-resendiz",   nombre: "Esther Reséndiz",   pases: 1, mesa:  },
-    //{ codigo: "fam-",   nombre: "",   pases: , mesa:  },
+    //{ codigo: "",   nombre: "",   pases: , mesa:  },
 
   ]
 };
