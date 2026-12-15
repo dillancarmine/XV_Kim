@@ -33,7 +33,7 @@ const CONFIG = {
 
   // Dirección donde queda publicada la invitación, terminando en "/"
   // Ejemplo: "https://xvkimberly.github.io/"
-  urlBase: "https://github.com/dillancarmine/XV_Kim",
+  urlBase: "https://dillancarmine.github.io/XV_Kim/",
 
   /* ---------- Sección: cuenta-regresiva ---------- */
   mensaje: "Hay momentos que se esperan toda la vida. Este es uno de ellos, y no estaría completo sin ustedes. Con la bendición de Dios y el amor de mi familia, los invito a celebrar conmigo mis quince años.",

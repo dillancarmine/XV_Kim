@@ -39,7 +39,7 @@ XV.seccion({
   <div class="contenedor">
     <h2 class="titulo">Tu pase</h2>
     <div class="boleto">
-      <div class="k">Con mucho cariño hemos reservado</div>
+      <div class="k">Con mucho cariño hemos reservado para</div>
       <div class="familia">${x.esc(g.nombre)}</div>
       <div class="lugares">
         <div><b>${x.esc(g.pases)}</b><span class="k">${Number(g.pases) === 1 ? "lugar" : "lugares"}</span></div>
