@@ -19,6 +19,7 @@
   animation: xv-estrella var(--d, 4s) ease-in-out var(--r, 0s) infinite; }
 .xv-fondo i.g { box-shadow: 0 0 6px 1px rgba(255,255,255,.55); }
 @keyframes xv-estrella { 0%, 100% { opacity: .08; transform: scale(.7); } 50% { opacity: .95; transform: scale(1.15); } }
+
 /* Mariposa plateada */
 .xv-mariposa { position: fixed; top: 0; left: 0; z-index: 20; width: 50px; height: auto; pointer-events: none;
   filter: drop-shadow(0 0 5px rgba(255,255,255,.4));
@@ -39,6 +40,12 @@
   80%  { transform: translate(86vw, 62vh) rotate(14deg); }
   100% { transform: translate(80vw, 72vh) rotate(8deg); }
 }
+
+/* Aparición de las secciones */
+.xv-rv { transition: opacity .9s cubic-bezier(.2,.7,.2,1), transform .9s cubic-bezier(.2,.7,.2,1); }
+.xv-rv.xv-abajo  { opacity: 0; transform: translateY(46px); }
+.xv-rv.xv-arriba { opacity: 0; transform: translateY(-46px); }
+.xv-rv.xv-visible { opacity: 1; transform: none; }
 `;
   const st = document.createElement("style");
   st.id = "estilos-ambiente";
@@ -78,5 +85,30 @@
 </svg>`;
   document.body.appendChild(mariposa.firstElementChild);
 
-  /* >>> AQUÍ se agrega después la animación (commit 3) <<< */
+  /* ---------- Aparición al desplazarse ----------
+   Se llama después de montar las secciones. Cada vez que una sección
+   entra en pantalla aparece (desde abajo si bajas, desde arriba si
+   subes) y al salir se prepara para volver a animarse.               */
+  XV.revelar = raiz => {
+    if (!("IntersectionObserver" in window)) return;
+    const obs = new IntersectionObserver(entradas => {
+      entradas.forEach(en => {
+        const hijo = en.target.firstElementChild;
+        if (!hijo) return;
+        hijo.classList.remove("xv-abajo", "xv-arriba");
+        if (en.isIntersecting) hijo.classList.add("xv-visible");
+        else {
+          hijo.classList.remove("xv-visible");
+          hijo.classList.add(en.boundingClientRect.top < 0 ? "xv-arriba" : "xv-abajo");
+        }
+      });
+    }, { threshold: 0, rootMargin: "0px 0px -12% 0px" });
+
+    // Se observa la caja (que no se mueve) y se anima su contenido
+    raiz.querySelectorAll(":scope > [data-seccion]").forEach(caja => {
+      if (!caja.firstElementChild) return;
+      caja.firstElementChild.classList.add("xv-rv", "xv-abajo");
+      obs.observe(caja);
+    });
+  };
 })();
