@@ -28,7 +28,16 @@ XV.seccion({
 #recepcion .lista { display: grid; gap: 8px; }
 #recepcion .fam { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 12px 14px; border-radius: 12px; background: rgba(255,255,255,.05); border: 1px solid rgba(212,214,220,.18); }
 #recepcion .fam.foco { border-color: #fff; background: rgba(255,255,255,.14); }
-#recepcion .fam.completa { border-color: #8fd19e; }
+#recepcion .fam.completa { border-color: rgba(143,209,158,.55); background: rgba(143,209,158,.07); }
+#recepcion .fam.completa .nombre { text-decoration: line-through; text-decoration-thickness: 2px; text-decoration-color: #8fd19e; color: var(--plata-2); }
+#recepcion .fam.completa .meta { text-decoration: line-through; opacity: .75; }
+#recepcion .fam.recien { animation: xv-recien .9s ease-out; }
+@keyframes xv-recien { 0% { transform: scale(1.03); box-shadow: 0 0 0 0 rgba(143,209,158,.7); } 100% { transform: none; box-shadow: 0 0 0 14px rgba(143,209,158,0); } }
+#recepcion .insignia { display: inline-flex; align-items: center; gap: 5px; margin-top: 6px; font: 600 12px var(--f-sans); color: #8fd19e; }
+#recepcion .grupo { display: flex; align-items: center; gap: 10px; margin: 20px 0 8px; font: 600 12px var(--f-sans); letter-spacing: .12em; text-transform: uppercase; color: var(--plata); }
+#recepcion .grupo::after { content: ""; flex: 1; height: 1px; background: rgba(212,214,220,.25); }
+#recepcion .grupo em { font-style: normal; color: var(--plata-2); letter-spacing: 0; }
+#recepcion .grupo.listos { color: #8fd19e; }
 #recepcion .nombre { font-weight: 600; color: #fff; }
 #recepcion .meta { font-size: 12px; color: var(--plata-2); }
 #recepcion .contador { display: flex; align-items: center; gap: 6px; }
@@ -81,6 +90,7 @@ XV.seccion({
     const total = invitados.reduce((a, g) => a + g.pases, 0);
     const foco = XV.codigoEnUrl();
     let llegadas = {};
+    let recien = null;
 
     /* ---------- Guardado local ---------- */
     const leer = () => { try { llegadas = JSON.parse(localStorage.getItem(CLAVE) || "{}") || {}; } catch { llegadas = {}; } };
@@ -97,13 +107,14 @@ XV.seccion({
         .filter(g => !q || g.nombre.toLowerCase().includes(q) || g.codigo.includes(q))
         .sort((a, b) => (b.codigo === foco) - (a.codigo === foco));
 
-      r("lista").innerHTML = lista.map(g => {
-        const n = llegadas[g.codigo] || 0, llena = n >= g.pases;
+      const tarjeta = g => {
+        const n = llegadas[g.codigo] || 0, sinPases = g.pases <= 0, llena = !sinPases && n >= g.pases;
         return `
-        <div class="fam${g.codigo === foco ? " foco" : ""}${llena ? " completa" : ""}" data-codigo="${x.esc(g.codigo)}">
+        <div class="fam${g.codigo === foco ? " foco" : ""}${llena ? " completa" : ""}${g.codigo === recien ? " recien" : ""}" data-codigo="${x.esc(g.codigo)}">
           <div>
             <div class="nombre">${x.esc(g.nombre)}</div>
-            <div class="meta">${x.esc(g.codigo.toUpperCase())} · ${x.plural(g.pases, "lugar", "lugares")}${g.mesa ? " · Mesa " + x.esc(g.mesa) : ""}${llena ? " · completa" : ""}</div>
+            <div class="meta">${x.esc(g.codigo.toUpperCase())} · ${sinPases ? "sin pases asignados" : x.plural(g.pases, "lugar", "lugares")}${g.mesa ? " · Mesa " + x.esc(g.mesa) : ""}</div>
+            ${llena ? `<div class="insignia">✓ Completo</div>` : ""}
             <div class="chips">
               <button data-accion="copiar">Copiar enlace</button>
               <a target="_blank" rel="noopener" href="${x.esc(enlaceWhatsApp(g))}">Enviar por WhatsApp</a>
@@ -112,15 +123,26 @@ XV.seccion({
           <div class="contador">
             <button data-accion="menos" ${n <= 0 ? "disabled" : ""} aria-label="Quitar uno">−</button>
             <output>${n}/${g.pases}</output>
-            <button data-accion="mas" ${llena ? "disabled" : ""} aria-label="Registrar llegada">+</button>
+            <button data-accion="mas" ${llena || sinPases ? "disabled" : ""} aria-label="Registrar llegada">+</button>
           </div>
         </div>`;
-      }).join("") || `<div class="aviso">No hay invitados que coincidan.</div>`;
+      };
+      const esCompleta = g => g.pases > 0 && (llegadas[g.codigo] || 0) >= g.pases;
+      const pendientes = lista.filter(g => !esCompleta(g));
+      const completas = lista.filter(esCompleta);
+      const grupo = (titulo, arr, clase) => arr.length
+        ? `<div class="grupo ${clase}">${titulo} <em>(${arr.length})</em></div>` + arr.map(tarjeta).join("") : "";
+
+      r("lista").innerHTML = lista.length
+        ? grupo("Pendientes", pendientes, "") + grupo("✓ Completos", completas, "listos")
+        : `<div class="aviso">No hay invitados que coincidan.</div>`;
+      recien = null;
 
       const llegaron = invitados.reduce((a, g) => a + Math.min(llegadas[g.codigo] || 0, g.pases), 0);
       r("llegaron").textContent = llegaron;
       r("esperados").textContent = total;
-      r("completas").textContent = invitados.filter(g => (llegadas[g.codigo] || 0) >= g.pases).length + "/" + invitados.length;
+      const conPases = invitados.filter(g => g.pases > 0);
+      r("completas").textContent = conPases.filter(g => (llegadas[g.codigo] || 0) >= g.pases).length + "/" + conPases.length;
       r("barra").style.width = (total ? llegaron / total * 100 : 0) + "%";
     };
 
@@ -142,6 +164,7 @@ XV.seccion({
       const nuevo = Math.max(0, Math.min(g.pases, actual + (b.dataset.accion === "mas" ? 1 : -1)));
       if (nuevo === actual) return;
       llegadas[g.codigo] = nuevo;
+      if (nuevo >= g.pases) recien = g.codigo;
       guardar();
       pintar();
     });
@@ -167,7 +190,7 @@ XV.seccion({
 
     /* ---------- Candado con PIN ---------- */
     const abrir = () => {
-      try { sessionStorage.setItem("xv-pin-ok", "1"); } catch {}
+      try { sessionStorage.setItem("xv-pin-ok", "1"); } catch { }
       r("candado").hidden = true;
       r("panel").hidden = false;
       leer(); pintar();
@@ -182,7 +205,7 @@ XV.seccion({
     window.addEventListener("storage", e => { if (e.key === CLAVE && !r("panel").hidden) { leer(); pintar(); } });
 
     let yaEntro = !c.pinRecepcion;
-    try { yaEntro = yaEntro || sessionStorage.getItem("xv-pin-ok") === "1"; } catch {}
+    try { yaEntro = yaEntro || sessionStorage.getItem("xv-pin-ok") === "1"; } catch { }
     if (yaEntro) abrir();
     else { r("candado").hidden = false; el.querySelector("#recepcion-pin").focus(); }
   }
