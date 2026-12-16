@@ -8,7 +8,6 @@ XV.seccion({
 
   estilos: `
 #portada { min-height: 100svh; display: grid; place-items: center; text-align: center; padding: 40px 20px;
-  background: radial-gradient(ellipse at 50% 30%, var(--vino-claro) 0%, var(--vino) 45%, var(--vino-oscuro) 100%);
   position: relative; overflow: hidden; }
 #portada .marco { position: absolute; inset: 14px; border: 1px solid rgba(212,214,220,.45); border-radius: 6px; pointer-events: none; }
 #portada .marco::after { content: ""; position: absolute; inset: 6px; border: 1px solid rgba(212,214,220,.2); border-radius: 4px; }
@@ -23,14 +22,11 @@ XV.seccion({
 #portada .para .etiqueta { display: block; margin-bottom: 4px; }
 #portada .para b { font: 400 30px/1.2 var(--f-script); color: #fff; }
 #portada .desliza { margin-top: 30px; font: 500 12px var(--f-sans); color: var(--plata-2); }
-#portada .brillo { position: absolute; width: 3px; height: 3px; border-radius: 50%; background: #fff; opacity: 0; animation: xv-brillo 4s infinite; }
-@keyframes xv-brillo { 0%, 100% { opacity: 0 } 50% { opacity: .9 } }
 `,
 
   html: (c, x) => `
 <header id="portada">
   <div class="marco"></div>
-  <div class="brillos"></div>
   <div>
     <svg class="tiara" viewBox="0 0 220 110" aria-hidden="true">
       <defs><linearGradient id="xv-plata" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".6" stop-color="#c9ccd3"/><stop offset="1" stop-color="#8e929c"/></linearGradient></defs>
@@ -52,11 +48,5 @@ XV.seccion({
     ${x.invitado ? `<div class="para"><span class="etiqueta">Esta invitación es para</span><b>${x.esc(x.invitado.nombre)}</b></div>` : ""}
     <p class="desliza">Desliza para ver los detalles</p>
   </div>
-</header>`,
-
-  // Destellos decorativos
-  iniciar: (el) => {
-    el.querySelector(".brillos").innerHTML = Array.from({ length: 26 }, (_, i) =>
-      `<i class="brillo" style="left:${(i * 37) % 100}%;top:${(i * 53) % 100}%;animation-delay:${(i % 8) * .5}s"></i>`).join("");
-  }
+</header>`
 });

@@ -58,7 +58,7 @@ const CONFIG = {
   ],
 
   /* ---------- Sección: vestimenta ---------- */
-  vestimenta: "Formal. Te pedimos reservar el rojo vino para la quinceañera.",
+  vestimenta: "Formal. Te pedimos reservar el rojo vino para la quinceañera. Aquí te dejamos algunos colores sugeridos.",
   coloresSugeridos: ["#1c1c1c", "#2c3e66", "#6b6f78", "#e8e2d8"],
 
   /* ---------- Sección: regalos ---------- */

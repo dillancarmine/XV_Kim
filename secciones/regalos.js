@@ -7,7 +7,7 @@ XV.seccion({
   id: "regalos",
 
   estilos: `
-#regalos { background: var(--vino-oscuro); }
+#regalos { background: transparent; }
 #regalos p { margin: 0 auto; color: var(--texto-suave); font-size: 19px; max-width: 480px; }
 `,
 

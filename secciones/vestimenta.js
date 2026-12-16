@@ -7,7 +7,7 @@ XV.seccion({
   id: "vestimenta",
 
   estilos: `
-#vestimenta { background: var(--vino); }
+#vestimenta { background: rgba(92,13,28,.32); }
 #vestimenta p { margin: 0 auto; color: var(--texto-suave); font-size: 19px; max-width: 480px; }
 #vestimenta .colores { display: flex; justify-content: center; gap: 8px; margin-top: 14px; }
 #vestimenta .colores i { width: 26px; height: 26px; border-radius: 50%; border: 1px solid rgba(255,255,255,.5); }

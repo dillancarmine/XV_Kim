@@ -7,7 +7,7 @@ XV.seccion({
   id: "lugares",
 
   estilos: `
-#lugares { background: linear-gradient(180deg, var(--vino-oscuro), var(--vino)); }
+#lugares { background: linear-gradient(180deg, rgba(61,8,18,.25), rgba(92,13,28,.32)); }
 #lugares .eventos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 18px; margin-top: 8px; }
 #lugares .evento { padding: 28px 22px; border: 1px solid rgba(212,214,220,.45); border-radius: 14px; background: rgba(0,0,0,.2); display: flex; flex-direction: column; align-items: center; gap: 6px; }
 #lugares .evento svg { width: 42px; height: 42px; }

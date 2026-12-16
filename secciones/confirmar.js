@@ -8,7 +8,7 @@ XV.seccion({
   id: "confirmar",
 
   estilos: `
-#confirmar { background: radial-gradient(ellipse at 50% 100%, var(--vino-claro), var(--vino-oscuro) 70%); }
+#confirmar { background: radial-gradient(ellipse at 50% 100%, rgba(125,26,44,.55), transparent 70%); }
 #confirmar .caja { max-width: 460px; margin: 0 auto; display: grid; gap: 14px; }
 #confirmar .limite { font-size: 19px; color: var(--texto-suave); margin: 0; }
 #confirmar select { width: 100%; min-height: 50px; font: 500 16px var(--f-sans); padding: 10px 14px; border-radius: 12px; border: 1px solid var(--plata); background: rgba(0,0,0,.25); color: #fff; }

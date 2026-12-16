@@ -7,7 +7,7 @@ XV.seccion({
   id: "cuenta-regresiva",
 
   estilos: `
-#cuenta-regresiva { background: var(--vino); border-top: 1px solid rgba(212,214,220,.25); border-bottom: 1px solid rgba(212,214,220,.25); }
+#cuenta-regresiva { background: rgba(92,13,28,.32); border-top: 1px solid rgba(212,214,220,.25); border-bottom: 1px solid rgba(212,214,220,.25); }
 #cuenta-regresiva .mensaje { font: italic 400 clamp(20px, 4.6vw, 24px)/1.5 var(--f-serif); color: var(--texto-suave); max-width: 560px; margin: 0 auto; }
 #cuenta-regresiva .reloj { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; max-width: 520px; margin: 18px auto 0; }
 #cuenta-regresiva .reloj div { padding: 16px 4px; border: 1px solid rgba(212,214,220,.4); border-radius: 10px; background: rgba(0,0,0,.18); }
