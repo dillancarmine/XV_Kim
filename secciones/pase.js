@@ -21,7 +21,10 @@ XV.seccion({
 #pase .corte { border-top: 2px dashed rgba(92,13,28,.35); margin: 18px -26px; }
 #pase .qr { display: inline-block; padding: 10px; background: #fff; border-radius: 10px; line-height: 0; min-width: 170px; min-height: 170px; }
 #pase .qr img, #pase .qr canvas { width: 150px !important; height: 150px !important; }
-#pase .codigo { font: 600 14px var(--f-sans); letter-spacing: .18em; margin-top: 8px; text-transform: uppercase; }
+#pase .qr-fig { display: inline-block; margin: 0; }
+#pase .qr-fig figcaption { margin-top: 7px; }
+#pase .codigo { display: inline-flex; align-items: center; gap: 8px; font: 500 10px/1.2 var(--f-sans); letter-spacing: .16em; text-transform: uppercase; color: #6d4650; }
+#pase .codigo::before, #pase .codigo::after { content: ""; width: 14px; height: 1px; background: rgba(92,13,28,.35); }
 #pase .nota, #pase .sin-pase { font-size: 18px; color: var(--texto-suave); max-width: 480px; margin: 18px auto 0; }
 `,
 
@@ -49,8 +52,10 @@ XV.seccion({
         ${g.mesa ? `<div><b>${x.esc(g.mesa)}</b><span class="k">mesa</span></div>` : ""}
       </div>
       <div class="corte"></div>
-      <div class="qr" aria-label="Código QR de tu pase"></div>
-      <div class="codigo">${x.esc(g.codigo)}</div>
+      <figure class="qr-fig">
+        <div class="qr" aria-label="Código QR de tu pase"></div>
+        <figcaption><small class="codigo">${x.esc(g.codigo)}</small></figcaption>
+      </figure>
     </div>
     </div>
     <p class="nota">Al llegar, muestra este pase en la entrada y te llevaremos directo a tu mesa. Si no lo traes a la mano, basta con decir tu nombre o tu familia.</p>
